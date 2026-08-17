@@ -30,12 +30,13 @@ apt install -y --no-install-recommends \
     net-tools \
     sudo 
 
+## Download and generate boot efi file
 apt install -y grub-efi-arm64-bin grub-efi-arm64
 
 grub-mkimage -O arm64-efi -o /BOOTAA64.EFI \
     -p "/boot/grub" \
     iso9660 fat part_gpt part_msdos normal boot linux search search_fs_file configfile test echo
-
+##
 
 # 設定 root 密碼為 root
 echo "root:root" | chpasswd
